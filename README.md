@@ -7,7 +7,7 @@ Diego Pizarro
 
 ## 📝 Descripción del Proyecto
 
-Esta aplicación Spring Boot implementa un sistema de benchmarking para comparar el rendimiento de diferentes estrategias de ejecución concurrente en Java.
+Esta aplicación Spring Boot implementa un sistema de benchmarking para comparar el rendimiento de diferentes estrategias de ejecución concurrente en Java. El objetivo es medir el impacto en el tiempo de ejecución y eficiencia al utilizar distintas técnicas de programación multihilo en tareas computacionalmente intensivas.
 
 ## 🎯 Objetivo
 
@@ -16,11 +16,13 @@ Analizar y comparar el rendimiento de tres estrategias de ejecución:
 2. **ExecutorService**: Ejecución concurrente con pool de hilos manual
 3. **Spring @Async**: Ejecución asíncrona gestionada por Spring
 
+El sistema calcula métricas clave como speedup (aceleración) y efficiency (eficiencia) para evaluar el rendimiento de cada estrategia.
+
 ## 🏗️ Arquitectura de la Solución
 
 ### Archivos Principales
 
-- **ConcurrentBenchmarkApplication.java**: Clase principal que arranca la aplicación Spring Boot y habilita ejecución asíncrona con `@EnableAsync`
+- **BenchmarkApplication.java**: Clase principal que arranca la aplicación Spring Boot y habilita ejecución asíncrona con `@EnableAsync`
 
 - **AsyncConfig.java**: Configura el pool de hilos para Spring @Async, definiendo tamaño del pool, cola y prefijo de nombres
 
@@ -44,23 +46,13 @@ Analizar y comparar el rendimiento de tres estrategias de ejecución:
 
 ### Pasos
 
-1. **Clonar o descomprimir el proyecto**
-
-2. **Compilar el proyecto**
-```bash
-mvn clean install
-```
-
-3. **Ejecutar la aplicación**
-```bash
-mvn spring-boot:run
-```
-
-4. **La aplicación estará disponible en**: `http://localhost:8080`
+1. **Abrir el proyecto**
+2. **Ejecutar BenchmarkApplication.java**
+3. **La aplicación estará disponible en**: `http://localhost:8080`
 
 ## 📡 Endpoints Disponibles
 
-### 1. Iniciar Benchmark
+### 1. Iniciar Benchmark en Postman
 ```http
 POST http://localhost:8080/benchmark/start?tasks=50&threads=8
 ```
